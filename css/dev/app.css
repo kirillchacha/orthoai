@@ -554,7 +554,7 @@ body {
 .button--border-black {
   border-color: rgba(10, 10, 10, 0.82);
   background-color: var(--main-color);
-  color: var(--accent-color);
+  color: var(--black-color);
 }
 .button--fw {
   width: 100%;
@@ -737,9 +737,10 @@ body {
   display: block;
   pointer-events: none;
   user-select: none;
-  opacity: 0;
-  transform: translateY(2rem);
-  transition: opacity 1.05s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+  will-change: transform;
+  transition: none;
+  transform: none;
 }
 .--watcher-view .precisiontrust__orbit, .precisiontrust__orbit.--watcher-view {
   opacity: 1;
@@ -754,17 +755,6 @@ body {
   top: clamp(-8rem, -5vw, -3rem);
   right: max(-24rem, -18vw);
   width: clamp(31rem, 47vw, 54rem);
-}
-.precisiontrust__orbit--bottom {
-  left: 50%;
-  bottom: min(-20rem, -17vw);
-  width: max(72rem, 98vw);
-  opacity: 0;
-  transform: translate(-50%, 3rem);
-}
-.--watcher-view .precisiontrust__orbit--bottom {
-  opacity: 1;
-  transform: translate(-50%, 0);
 }
 .precisiontrust__intro {
   position: relative;
@@ -857,7 +847,6 @@ body {
 .precisiontrust--physics .precisiontrust__ball {
   top: 0;
   left: 0;
-  transform: translate3d(-120vw, -120vh, 0);
 }
 .precisiontrust__ball-shape {
   position: absolute;
