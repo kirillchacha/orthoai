@@ -14244,11 +14244,11 @@ _getGSAP() && gsap.registerPlugin(ScrollTrigger);
 //#endregion
 //#region src/components/custom/precisiontrust/precisiontrust.js
 gsapWithCSS.registerPlugin(ScrollTrigger);
-var section = document.querySelector("[data-fls-precisiontrust]");
-if (section) {
-	const orbitLeft = section.querySelector(".precisiontrust__orbit--left");
-	const orbitRight = section.querySelector(".precisiontrust__orbit--right");
-	const arena = section.querySelector(".precisiontrust__arena");
+var section$1 = document.querySelector("[data-fls-precisiontrust]");
+if (section$1) {
+	const orbitLeft = section$1.querySelector(".precisiontrust__orbit--left");
+	const orbitRight = section$1.querySelector(".precisiontrust__orbit--right");
+	const arena = section$1.querySelector(".precisiontrust__arena");
 	if (orbitLeft && orbitRight && arena) {
 		let engine = null;
 		let physicsStarted = false;
@@ -14414,7 +14414,7 @@ if (section) {
 			rotation: 0
 		});
 		const tl = gsapWithCSS.timeline({ scrollTrigger: {
-			trigger: section,
+			trigger: section$1,
 			start: "top top",
 			end: "+=120%",
 			scrub: .4,
@@ -14467,6 +14467,54 @@ if (section) {
 			ease: "none"
 		}, 2.4);
 	}
+}
+//#endregion
+//#region src/components/custom/learnmore/learnmore.js
+gsapWithCSS.registerPlugin(ScrollTrigger);
+var section = document.querySelector("[data-fls-learnmore]");
+if (section) {
+	const track = section.querySelector(".learnmore__track");
+	const fills = section.querySelectorAll("[data-learnmore-fill]");
+	const statement = section.querySelector(".learnmore__statement");
+	if (track && fills.length && statement) gsapWithCSS.context(() => {
+		const clamp = (value, min = 0, max = 1) => Math.min(Math.max(value, min), max);
+		const setFill = (element, progress) => {
+			element.style.setProperty("--fill", `${Math.round(clamp(progress) * 100)}%`);
+		};
+		const setStatementFill = (progress) => {
+			const value = 50 + clamp(progress) * 50;
+			statement.style.setProperty("--statement-fill", `${value}%`);
+		};
+		gsapWithCSS.set(track, { x: 0 });
+		fills.forEach((fill) => setFill(fill, 0));
+		setStatementFill(0);
+		ScrollTrigger.create({
+			id: "learnmore-horizontal",
+			trigger: section,
+			start: "top top",
+			end: "+=190%",
+			scrub: .6,
+			pin: true,
+			pinSpacing: true,
+			anticipatePin: 1,
+			invalidateOnRefresh: true,
+			refreshPriority: 20,
+			onUpdate: (self) => {
+				const progress = self.progress;
+				const moveProgress = clamp((progress - .35) / .37);
+				const distance = track.scrollWidth - window.innerWidth;
+				const statementDistance = Math.max(statement.scrollWidth - window.innerWidth, 0);
+				setFill(fills[0], progress / .35);
+				setFill(fills[1], (progress - .72) / .28);
+				setStatementFill(moveProgress);
+				gsapWithCSS.set(track, { x: -distance * moveProgress });
+				gsapWithCSS.set(statement, { x: -statementDistance * moveProgress });
+			}
+		});
+		requestAnimationFrame(() => {
+			ScrollTrigger.refresh();
+		});
+	}, section);
 }
 //#endregion
 //#region src/js/app.js
